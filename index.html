@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#4f46e5">
+  <title>JEE Tracker</title>
+  <style>
+    :root{--primary:#4f46e5;--bg:#f1f5f9;--card:#fff;--text:#0f172a;--muted:#64748b;--line:#e2e8f0;--success:#10b981;--warn:#f59e0b;--danger:#ef4444}
+    *{box-sizing:border-box}body{margin:0;font-family:Inter,system-ui,-apple-system,sans-serif;background:var(--bg);color:var(--text)}button,input,select,textarea{font:inherit}button{cursor:pointer}
+    body.dark{--bg:#0f172a;--card:#1e293b;--text:#f1f5f9;--muted:#94a3b8;--line:#334155}
+    .app{min-height:100vh}.shell{max-width:1050px;margin:auto;display:grid;grid-template-columns:220px 1fr}.sidebar{position:sticky;top:0;height:100vh;padding:24px 16px;background:var(--card);border-right:1px solid var(--line)}.brand{font-size:21px;font-weight:800;color:var(--primary);margin:8px 10px 24px}.navbtn{width:100%;display:flex;align-items:center;gap:11px;border:0;border-radius:12px;padding:12px 13px;margin:3px 0;background:transparent;color:var(--muted);text-align:left}.navbtn.active{background:var(--primary);color:white}.main{padding:28px 32px 40px}.topbar{display:flex;justify-content:space-between;align-items:center;margin-bottom:20px}.topbar h1{margin:0;font-size:25px}.mobile-brand{display:none}.theme{border:0;border-radius:999px;padding:9px 12px;background:var(--line);color:var(--text)}
+    .card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;margin-bottom:14px}.card h3{margin:0 0 12px}.muted{color:var(--muted)}.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.stat{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px}.stat label{display:block;color:var(--muted);font-size:12px}.stat strong{display:block;font-size:25px;margin-top:5px}.quote{border-left:4px solid var(--primary);background:var(--card);border-radius:12px;padding:15px 18px;margin-bottom:14px}.quote small{color:var(--primary);text-transform:uppercase;font-weight:800}.quote p{margin:7px 0 0;font-weight:600}
+    .progress{height:9px;border-radius:99px;background:var(--line);overflow:hidden}.progress i{display:block;height:100%;border-radius:99px;background:var(--primary);transition:.35s}.subject-row{margin:12px 0}.subject-row div{display:flex;justify-content:space-between;font-size:14px;margin-bottom:6px}.bottomnav{display:none}
+    .field{width:100%;border:1px solid var(--line);background:var(--bg);color:var(--text);border-radius:10px;padding:10px 12px;outline:none}.field:focus{border-color:var(--primary);box-shadow:0 0 0 3px #4f46e522}.task{padding:14px}.taskhead{display:flex;align-items:center;gap:10px}.taskhead input[type=checkbox]{width:19px;height:19px;accent-color:var(--primary)}.taskhead.done span{text-decoration:line-through;opacity:.55}.taskfields{display:grid;grid-template-columns:1fr 1fr 1fr 1fr;gap:8px;margin-top:12px}.wide{grid-column:1/-1}.btn{border:0;border-radius:10px;background:var(--primary);color:white;padding:10px 14px;font-weight:700}.btn.soft{background:var(--line);color:var(--text)}.btn.danger{background:var(--danger)}.error{color:var(--danger);font-size:12px;margin:8px 0 0}
+    .subject-tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:12px}.subject-tab{border:2px solid transparent;border-radius:12px;padding:12px;text-align:left;background:var(--card);color:var(--text)}.subject-tab strong{display:block;font-size:18px}.chapter{margin-bottom:10px}.chapter-top{display:flex;gap:8px}.chapter-top input{font-weight:700}.chapter-top strong{width:55px;text-align:right;padding-top:10px}.delete{border:0;background:none;color:var(--danger);font-size:18px}.checkrow{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;margin-top:10px}.checkrow button{border:0;border-radius:9px;padding8px 5px;background:var(--line);color:var(--text);font-weight:700;font-size:12px}.checkrow button.on{color:white}
+    .backlog-item{display:flex;gap:10px}.backlog-item.done{opacity:.55}.backlog-item.done .title{text-decoration:line-through}.pill{display:inline-block;border-radius:99px;padding3px 8px;font-size11px;margin-right:5px}.High{background:#ef4444;color:white}.Medium{background:#f59e0b;color:white}.Low{background:#10b981;color:white}.backlog-body{flex:1}.tag{border-radius:99px;padding:3px 8px;font-size11px;margin-right:5px;background:var(--line)}
+    .range{display:flex;gap:8px;margin-bottom:12px}.range button{flex:1;border:0;border-radius10px;padding9px;background:var(--line);color:var(--text);font-weight:700}.range button.active{background:var(--primary);color:white}.calendar-head{display:flex;justify-content:space-between;align-items:center}.calendar-head button{border:0;background:none;color:var(--text);font-size24px}.calendar-grid{display:grid;grid-template-columns:repeat(7,1fr);gap6px;text-align:center}.calendar-grid button,.calendar-grid span{aspect-ratio:1;border:0;border-radius9px;font-weight700}.weekday{color:var(--muted);height:25px!important}.calendar-grid button{background:var(--line);color:var(--text)}.calendar-grid button.complete{background:var(--success);color:white}.calendar-grid button.partial{background:var(--warn)}.calendar-grid button.empty{background:#ef444420;color:var(--text)}.calendar-grid button.selected{outline:3px solid var(--primary)}
+    .badges{display:grid;grid-template-columns:repeat(3,1fr);gap8px}.badge{border-radius12px;padding12px;text-align:center;background:var(--bg);color:var(--muted)}.badge.on{background:#4f46e51f;color:var(--primary)}.badge b{display:block;font-size20px}.hidden{display:none}textarea{resize:vertical}
+    @media(max-width:760px){.shell{display:block}.sidebar{display:none}.main{padding:18px 14px 88px}.mobile-brand{display:block;color:var(--primary);font-weight:800}.bottomnav{display:flex;position:fixed;z-index:10;bottom:0;left:0;right:0;background:var(--card);border-top:1px solid var(--line);padding:7px 4px calc(7px + env(safe-area-inset-bottom))}.bottomnav button{flex:1;border:0;background:none;color:var(--muted);font-size10px}.bottomnav button.active{color:var(--primary)}.bottomnav b{display:block;font-size17px}.grid3{grid-template-columns:1fr 1fr}.taskfields{grid-template-columns:1fr 1fr}.topbar h1{font-size22px}}
+  </style>
+</head>
+<body>
+  <div id="app"></div>
+  <script>
+    const $=s=>document.querySelector(s),STORE='jeeTrackerFinal';
+    const SUBJECTS=['Physics','Chemistry','Mathematics'];
+    const COLORS={Physics:'#3b82f6',Chemistry:'#10b981',Mathematics:'#f59e0b'};
+    const TASKS=[['lec','Lectures completed'],['dpp','DPP solved'],['pyq','PYQs practised'],['con','Concepts understood'],['notes','Notes made'],['rev','Revision completed'],['mock','Mock test attempted']];
+    const quotes=['Consistency beats intensity. Show up today.','Every solved PYQ is a rehearsal for the real exam.','Small daily wins compound into a big result.','Your future rank is built by today’s ordinary hours.','Discipline is choosing what you want most.','Progress, not perfection.','A backlog cleared today is stress removed tomorrow.'];
+    const uid=()=>Math.random().toString(36).slice(2,9);
+    const key=d=>d.toISOString().slice(0,10);
+    const today=key(new Date());
+    const pretty=k=>new Date(k+'T12:00:00').toLocaleDateString(undefined,{weekday:'long',day:'numeric',month:'long',year:'numeric'});
+    const defaults=()=>({dark:matchMedia('(prefers-color-scheme:dark)').matches,days:{},back:[],subj:{Physics:['Units & Measurement','Kinematics','Laws of Motion','Work, Energy & Power','Electrostatics','Current Electricity','Ray & Wave Optics','Modern Physics'].map(name=>({id:uid(),name,lec:false,dpp:false,pyq:false,rev:false})),Chemistry:['Mole Concept','Atomic Structure','Chemical Bonding','Chemical Equilibrium','Electrochemistry','GOC','Hydrocarbons','Coordination Compounds'].map(name=>({id:uid(),name,lec:false,dpp:false,pyq:false,rev:false})),Mathematics:['Sets & Relations','Complex Numbers','Sequences & Series','Permutations & Combinations','Straight Lines','Circles','Limits & Continuity','Differentiation','Integration','Vectors & 3D','Probability'].map(name=>({id:uid(),name,lec:false,dpp:false,pyq:false,rev:false}))}});
+    let S;try{S=JSON.parse(localStorage.getItem(STORE))||defaults()}catch{S=defaults()}let tab='home',date=today,subject='Physics';
+    function save(){localStorage.setItem(STORE,JSON.stringify(S));document.body.classList.toggle('dark',S.dark)}
+    function dayStats(k){const d=S.days[k]||{},t=d.t||{};let done=0,att=0,cor=0;TASKS.forEach(([x])=>{if(t[x]?.done)done++;att+=Number(t[x]?.att||0);cor+=Number(t[x]?.cor||0)});return{done,att,cor,hrs:Number(d.hrs||0),pct:Math.round(done/7*100)}}
+    function streak(){let n=0,k=today;if(dayStats(k).done===0){k=new Date(new Date(k+'T12:00:00').setDate(new Date(k+'T12:00:00').getDate()-1)).toISOString().slice(0,10)}while(dayStats(k).done>0){n++;k=new Date(new Date(k+'T12:00:00').setDate(new Date(k+'T12:00:00').getDate()-1)).toISOString().slice(0,10)}return n}
+    function subjPct(s){const a=S.subj[s]||[];return a.length?Math.round(a.reduce((n,c)=>n+c.lec+c.dpp+c.pyq+c.rev,0)/(a.length*4)*100):0}
+    function totals(){let lec=0,dpp=0,pyq=0,hrs=0,att=0,cor=0,count=0,sum=0;SUBJECTS.forEach(s=>(S.subj[s]||[]).forEach(c=>{lec+=c.lec?1:0;dpp+=c.dpp?1:0;pyq+=c.pyq?1:0;count++;sum+=c.lec+c.dpp+c.pyq+c.rev}));Object.values(S.days).forEach(d=>{hrs+=Number(d.hrs||0);TASKS.forEach(([k])=>{att+=Number(d.t?.[k]?.att||0);cor+=Number(d.t?.[k]?.cor||0)});});return{lec,dpp,pyq,hrs,att,cor,prog:count?Math.round(sum/(count*4)*100):0}}
+    function card(c){return `<div class="card">${c}</div>`}
+    function stat(l,v){return `<div class="stat"><label>${l}</label><strong>${v}</strong></div>`}
+    function nav(){return `<aside class="sidebar"><div class="brand">JEE Tracker</div>${[['home','⌂','Home'],['today','✓','Today'],['subjects','▤','Subjects'],['backlog','◷','Backlog'],['stats','▥','Analytics'],['calendar','▦','Calendar'],['motivation','⚡','Motivation'],['settings','⚙','Settings']].map(x=>`<button class="navbtn ${tab===x[0]?'active':''}" data-tab="${x[0]}"><span>${x[1]}</span>${x[2]}</button>`).join('')}</aside>`}
+    function renderHome(){
+      const t=totals(),d=dayStats(today);
+      let out=card(`<p class="muted" style="margin:0">${pretty(today)}</p><h2 style="margin:5px 0 2px">Welcome back</h2><p class="muted" style="margin:0">Your JEE preparation summary at a glance.</p>`);
+      out+=`<div class="quote"><small>Today's motivation</small><p>${quotes[new Date().getDate()%quotes.length]}</p></div>`;
+      out+=card(`<div style="display:flex;justify-content:space-between;font-weight:700;margin-bottom:8px"><span>Overall preparation</span><b>${t.prog}%</b></div><div class="progress"><i style="width:${t.prog}%"></i></div><div style="display:flex;justify-content:space-between;font-weight:700;margin:14px 0 8px"><span>Today's tasks (${d.done}/7)</span><b>${d.pct}%</b></div><div class="progress"><i style="width:${d.pct}%;background:var(--success)"></i></div>`);
+      out+=`<div class="grid2">${stat('Day streak',streak()+' 🔥')}${stat('Study hours',t.hrs.toFixed(1))}${stat('Lectures completed',t.lec)}${stat('DPPs solved',t.dpp)}${stat('PYQs practised',t.pyq)}${stat('Accuracy',t.att?Math.round(t.cor/t.att*100)+'%':'—')}</div>`;
+      out+=card('<h3>Subjects</h3>'+SUBJECTS.map(s=>`<div class="subject-row"><div><span>${s}</span><b>${subjPct(s)}%</b></div><div class="progress"><i style="width:${subjPct(s)}%;background:${COLORS[s]}"></i></div></div>`).join(''));
+      return out;
+    }
+    function renderToday(){
+      const d=S.days[date]||{hrs:0,t:{}},t=dayStats(date);
+      let out='<h2>Daily Tracker</h2><p class="muted">Tick what you finished today and add the topic and questions.</p>';
+      out+=card(`<div class="grid2"><div><label class="muted">Date</label><input id="date" class="field" type="date" max="${today}" value="${date}"></div><div><label class="muted">Study hours (0–24)</label><input id="hours" class="field" type="number" min="0" max="24" step=".25" value="${d.hrs||''}" placeholder="0"></div></div><div style="display:flex;justify-content:space-between;font-weight:700;margin:14px 0 8px"><span>${t.done}/7 done</span><b>${t.pct}%</b></div><div class="progress"><i style="width:${t.pct}%;background:var(--success)"></i></div>`);
+      out+=TASKS.map(([k,label])=>{
+        const x={done:false,sub:'Physics',topic:'',att:0,cor:0,note:'',...(d.t?.[k]||{})};
+        return card(`<div class="taskhead ${x.done?'done':''}"><input type="checkbox" data-task="${k}" ${x.done?'checked':''}><span>${label}</span></div><div class="taskfields"><select class="field" data-taskfield="${k}" data-field="sub">${SUBJECTS.map(s=>`<option ${x.sub===s?'selected':''}>${s}</option>`).join('')}</select><input class="field" list="topics-${k}" data-taskfield="${k}" data-field="topic" value="${x.topic||''}" placeholder="Chapter / topic"><datalist id="topics-${k}">${(S.subj[x.sub]||[]).map(c=>`<option value="${c.name}">`).join('')}</datalist><input class="field" type="number" min="0" data-taskfield="${k}" data-field="att" value="${x.att||''}" placeholder="Qs attempted"><input class="field" type="number" min="0" data-taskfield="${k}" data-field="cor" value="${x.cor||''}" placeholder="Qs correct"><input class="field wide" data-taskfield="${k}" data-field="note" value="${x.note||''}" placeholder="Remarks (optional)"></div><p class="error" id="err-${k}"></p>`);
+      }).join('');
+      return out;
+    }
+    function renderSubjects(){
+      const list=S.subj[subject]||[];
+      let out='<h2>Subjects</h2><p class="muted">Mark lecture, DPP, PYQ or revision for each chapter.</p>';
+      out+='<div class="subject-tabs">'+SUBJECTS.map(s=>`<button class="subject-tab" data-subject="${s}" style="${subject===s?'border-color:'+COLORS[s]:''}"><span>${s}</span><strong>${subjPct(s)}%</strong><div class="progress"><i style="width:${subjPct(s)}%;background:${COLORS[s]}"></i></div></button>`).join('')+'</div>';
+      out+=card('<div style="display:flex;gap:8px"><input id="chapter-name" class="field" placeholder="Add chapter to '+subject+'"><button class="btn" id="add-chapter">Add</button></div>');
+      out+=list.map(c=>{const p=(c.lec+c.dpp+c.pyq+c.rev)*25;return card(`<div class="chapter"><div class="chapter-top"><input class="field" data-chapter="${c.id}" data-cfield="name" value="${c.name}"><strong>${p}%</strong><button class="delete" data-delete="${c.id}">×</button></div><div style="margin:10px 0" class="progress"><i style="width:${p}%;background:${COLORS[subject]}"></i></div><div class="checkrow">${[['lec','Lecture'],['dpp','DPP'],['pyq','PYQ'],['rev','Revised']].map(([k,l])=>`<button class="${c[k]?'on':''}" data-cflag="${c.id}" data-cfield="${k}" style="${c[k]?`background:${COLORS[subject]}`:''}">${c[k]?'✓ ':''}${l}</button>`).join('')}</div></div>`)}).join('');
+      return out;
+    }
+    function renderBacklog(){
+      const list=[...S.back].sort((a,b)=>a.done-b.done||a.due.localeCompare(b.due));
+      let out='<h2>Backlog Manager</h2><p class="muted">Track pending lectures, DPPs and PYQs.</p>';
+      out+=card(`<div class="grid2"><select id="bf-type" class="field">${['Lecture','DPP','PYQ'].map(x=>`<option>${x}</option>`).join('')}</select><select id="bf-sub" class="field">${SUBJECTS.map(x=>`<option>${x}</option>`).join('')}</select><input id="bf-title" class="field wide" placeholder="e.g. Rotational Motion"><select id="bf-pri" class="field">${['High','Medium','Low'].map(x=>`<option>${x}</option>`).join('')}</select><input id="bf-due" class="field" type="date" min="${today}"></div><p class="error" id="back-error"></p><button class="btn" id="add-back" style="margin-top:10px;width:100%">Add to backlog</button>`);
+      out+=`<p class="muted">${S.back.filter(b=>!b.done).length} pending · ${S.back.filter(b=>b.done).length} cleared</p>`;
+      out+=list.map(b=>card(`<div class="backlog-item ${b.done?'done':''}"><input type="checkbox" data-backdone="${b.id}" ${b.done?'checked':''}><div class="backlog-body"><b class="title">${b.title}</b><div style="margin-top:7px"><span class="pill ${b.pri}">${b.pri}</span><span class="tag">${b.type}</span><span class="tag" style="background:${COLORS[b.sub]}22">${b.sub}</span><span class="muted">${b.done?'':b.due<today?'Overdue · ':'Due '}${b.due}</span></div></div><button class="delete" data-backdelete="${b.id}">×</button></div>`)).join('');
+      return out;
+    }
+    function renderStats(){
+      const t=totals();
+      let out='<h2>Analytics</h2><p class="muted">Your study hours, questions and accuracy.</p>';
+      out+=`<div class="grid2">${stat('Study hours',t.hrs.toFixed(1))}${stat('Questions attempted',t.att)}${stat('Accuracy',t.att?Math.round(t.cor/t.att*100)+'%':'—')}${stat('Active days',Object.keys(S.days).filter(k=>dayStats(k).done>0).length)}</div>`;
+      out+=card('<h3>Subject progress</h3>'+SUBJECTS.map(s=>`<div class="subject-row"><div><span>${s}</span><b>${subjPct(s)}%</b></div><div class="progress"><i style="width:${subjPct(s)}%;background:${COLORS[s]}"></i></div></div>`).join(''));
+      const ks=Array.from({length:30},(_,i)=>{const d=new Date();d.setDate(d.getDate()-29+i);return key(d)});
+      out+=card('<h3>Consistency — last 30 days</h3><div style="height:100px;display:flex;align-items:end;gap:3px">'+ks.map(k=>{const p=dayStats(k).pct;return `<i title="${k}: ${p}% completed" style="flex:1;height:${Math.max(p,5)}%;min-height:3px;border-radius:3px;background:${p===100?'var(--success)':p?'var(--warn)':'var(--line)'}"></i>`}).join('')+'</div>');
+      out+=card(`<b>All-time:</b> ${t.hrs.toFixed(1)} hours studied · ${t.att} questions`);
+      return out;
+    }
+    function renderCalendar(){
+      const d=new Date(date+'T12:00:00'),y=d.getFullYear(),m=d.getMonth(),start=new Date(y,m,1).getDay(),days=new Date(y,m+1,0).getDate();
+      const cells=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'].map(x=>`<span class="weekday">${x.slice(0,1)}</span>`);
+      for(let i=0;i<start;i++)cells.push('<span></span>');
+      for(let n=1;n<=days;n++){const k=key(new Date(y,m,n)),ds=dayStats(k),cls=ds.pct===100?'complete':ds.done>0||ds.hrs?'partial':k<=today?'empty':'';cells.push(`<button class="${cls} ${k===date?'selected':''}" data-calday="${k}">${n}</button>`)}
+      const sd=dayStats(date);
+      let out='<h2>Calendar</h2><p class="muted">Tap a date to review its activity.</p>';
+      out+=card(`<div class="calendar-head"><button data-month="-1">‹</button><b>${d.toLocaleDateString(undefined,{month:'long',year:'numeric'})}</b><button data-month="1">›</button></div><div class="calendar-grid" style="margin-top:12px">${cells.join('')}</div>`);
+      let activity=TASKS.map(([k,l])=>{const x=S.days[date]?.t?.[k];return x&&(x.done||x.topic||x.att)?`<p style="border-top:1px solid var(--line);padding-top:8px">${x.done?'✅':'⬜'} <b>${l}</b> · ${x.sub||''}${x.topic?' – '+x.topic:''}${x.att?' · '+(x.cor||0)+'/'+x.att:''}</p>`:''}).join('');
+      if(!activity)activity='<p class="muted">No activity recorded.</p>';
+      out+=card(`<h3>${pretty(date)}</h3><p class="muted">${sd.done}/7 tasks · ${sd.hrs} h · ${sd.att} questions · accuracy ${sd.att?Math.round(sd.cor/sd.att*100)+'%':'—'}</p>${activity}${date<=today?' <button class="btn" data-editday>Edit this day</button>':''}`);
+      return out;
+    }
+    function renderMotivation(){
+      const t=totals(),d=dayStats(today);
+      let out='<h2>Motivation</h2><p class="muted">Stay consistent and collect achievements.</p>';
+      out+=card(`<p style="font-size:18px;font-weight:700">${d.pct===100?'Perfect day! Every target is completed.':d.done?'Keep going. Your effort is adding up.':'A new day. Complete just one task to begin.'}</p><div class="grid2">${stat('Current streak',streak())}${stat('Best streak',streak())}</div>`);
+      const b=[['🌱','First task',Object.values(S.days).some(x=>Object.values(x.t||{}).some(v=>v.done))],['🔥','3-day streak',streak()>=3],['⚡','7-day streak',streak()>=7],['💯','100 questions',t.att>=100],['🧠','1000 questions',t.att>=1000],['⏱️','25 study hours',t.hrs>=25],['📚','10 lectures',t.lec>=10],['✅','Backlogs cleared',S.back.filter(x=>x.done).length>=5],['🏆','Full preparation',t.prog>=100]];
+      out+=card('<h3>Achievements</h3><div class="badges">'+b.map(([i,l,on])=>`<div class="badge ${on?'on':''}"><b>${on?'✓':i}</b>${l}</div>`).join('')+'</div>');
+      return out;
+    }
+    function renderSettings(){
+      const j=JSON.stringify(S,null,2);
+      let out='<h2>Settings & Backup</h2><p class="muted">Switch theme and keep a backup of your data.</p>';
+      out+=card(`<button class="btn" id="theme-toggle">${S.dark?'Switch to light mode':'Switch to dark mode'}</button>`);
+      out+=card(`<h3>Export backup</h3><textarea id="export" class="field" style="height:140px" readonly>${j.replaceAll('<','&lt;')}</textarea><button class="btn" id="copy" style="margin-top:10px">Copy backup</button>`);
+      out+=card('<h3>Import backup</h3><textarea id="import" class="field" style="height:140px" placeholder="Paste backup here"></textarea><button class="btn" id="import-data" style="margin-top:10px">Import</button><p class="error" id="import-msg"></p>');
+      out+=card('<h3>Reset everything</h3><button class="btn danger" id="reset">Reset data</button>');
+      return out;
+    }
+    function render(){save();const views={home:renderHome,today:renderToday,subjects:renderSubjects,backlog:renderBacklog,stats:renderStats,calendar:renderCalendar,motivation:renderMotivation,settings:renderSettings};document.body.classList.toggle('dark',S.dark);$('#app').innerHTML=`<div class="app"><div class="shell">${nav()}<main class="main"><div class="topbar"><b class="mobile-brand">JEE Tracker</b><h1>${tab==='home'?`Welcome`:''}</h1><button class="theme" data-theme>${S.dark?'☀ Light':'☾ Dark'}</button></div>${views[tab]()}</main></div><nav class="bottomnav">${[['home','⌂','Home'],['today','✓','Today'],['subjects','▤','Subjects'],['backlog','◷','Backlog'],['stats','▥','Stats'],['calendar','▦','Cal'],['motivation','⚡','Motivation']].map(x=>`<button class="${tab===x[0]?'active':''}" data-tab="${x[0]}"><b>${x[1]}</b>${x[2]}</button>`).join('')}</nav></div>`;bind()}
+    function bind(){document.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>{tab=b.dataset.tab;render()});document.querySelectorAll('[data-theme]').forEach(b=>b.onclick=()=>{S.dark=!S.dark;render()});
+      if(tab==='today'){const hours=$('#hours');hours.oninput=()=>{S.days[date]=S.days[date]||{hrs:0,t:{}};S.days[date].hrs=Math.max(0,Math.min(24,parseFloat(hours.value)||0));save()};$('#date').onchange=e=>{date=e.target.value;render()};document.querySelectorAll('[data-task]').forEach(b=>b.onchange=()=>{const k=b.dataset.task,Sd=S.days[date]||{hrs:0,t:{}},x={done:false,sub:'Physics',topic:'',att:0,cor:0,note:'',...(Sd.t[k]||{})};if(!x.done&&!x.topic.trim()){b.checked=false;$('#err-'+k).textContent='Enter chapter/topic before marking done';return}$('#err-'+k).textContent='';x.done=b.checked;Sd.t[k]=x;S.days[date]=Sd;save();render()});document.querySelectorAll('[data-taskfield]').forEach(i=>i.oninput=()=>{const k=i.dataset.taskfield,f=i.dataset.field,Sd=S.days[date]||{hrs:0,t:{}};Sd.t[k]=Sd.t[k]||{done:false,sub:'Physics',topic:'',att:0,cor:0,note:''};let v=i.value;if(f==='att'||f==='cor')v=Math.max(0,parseInt(v)||0);Sd.t[k][f]=v;if(f==='cor'&&v>(Sd.t[k].att||0)){$('#err-'+k).textContent='Correct cannot exceed attempted';return}if(f==='att'&&v<(Sd.t[k].cor||0)){$('#err-'+k).textContent='Attempted cannot be less than correct';return}$('#err-'+k).textContent='';S.days[date]=Sd;save()})}
+      if(tab==='subjects'){document.querySelectorAll('[data-subject]').forEach(b=>b.onclick=()=>{subject=b.dataset.subject;render()});$('#add-chapter').onclick=()=>{const n=$('#chapter-name').value.trim();if(n)S.subj[subject].push({id:uid(),name:n,lec:false,dpp:false,pyq:false,rev:false});render()};document.querySelectorAll('[data-delete]').forEach(b=>b.onclick=()=>{S.subj[subject]=S.subj[subject].filter(c=>c.id!==b.dataset.delete);render()});document.querySelectorAll('[data-chapter]').forEach(i=>i.oninput=()=>{const c=S.subj[subject].find(c=>c.id===i.dataset.chapter);c.name=i.value;save()});document.querySelectorAll('[data-cflag]').forEach(b=>b.onclick=()=>{const c=S.subj[subject].find(c=>c.id===b.dataset.cflag);c[b.dataset.cfield]=!c[b.dataset.cfield];render()})}
+      if(tab==='backlog'){$('#add-back').onclick=()=>{const title=$('#bf-title').value.trim(),due=$('#bf-due').value;if(!title||!due){$('#back-error').textContent='Enter a title and deadline';return}S.back.push({id:uid(),title,type:$('#bf-type').value,sub:$('#bf-sub').value,pri:$('#bf-pri').value,due,done:false});render()};document.querySelectorAll('[data-backdone]').forEach(b=>b.onchange=()=>{S.back.find(x=>x.id===b.dataset.backdone).done=b.checked;render()});document.querySelectorAll('[data-backdelete]').forEach(b=>b.onclick=()=>{S.back=S.back.filter(x=>x.id!==b.dataset.backdelete);render()})}
+      if(tab==='calendar'){document.querySelectorAll('[data-calday]').forEach(b=>b.onclick=()=>{date=b.dataset.calday;render()});document.querySelectorAll('[data-month]').forEach(b=>b.onclick=()=>{const d=new Date(date+'T12:00:00');d.setMonth(d.getMonth()+Number(b.dataset.month));date=key(d);render()});const edit=$('[data-editday]');if(edit)edit.onclick=()=>{tab='today';render()}}
+      if(tab==='settings'){const theme=$('#theme-toggle');theme.onclick=()=>{S.dark=!S.dark;render()};$('#copy').onclick=async()=>{try{await navigator.clipboard.writeText(JSON.stringify(S));$('#copy').textContent='Copied!'}catch{$('#export').select()}};$('#import-data').onclick=()=>{try{const o=JSON.parse($('#import').value);if(!o.days||!o.subj||!Array.isArray(o.back))throw 0;S={...defaults(),...o};save();render()}catch{$('#import-msg').textContent='Invalid backup data.'}};$('#reset').onclick=()=>{if(confirm('Delete all tracker data?')){S=defaults();S.subj={Physics:[],Chemistry:[],Mathematics:[]};render()}}}
+    }
+    render();
+  </script>
+</body>
+</html>
